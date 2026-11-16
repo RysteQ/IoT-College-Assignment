@@ -12,6 +12,7 @@ public interface IPersistentStorage
     /// </summary>
     /// <param name="path">The directory to load the file from.</param>
     /// <param name="filename">The name of the file to save as.</param>
+    /// <exception cref="FileNotFoundException">Thrown when the file is not found.</exception>
     /// <returns>The loaded data.</returns>
     IEnumerable<ILocalNetworkDevice> LoadDataFromFile(string path, string filename);
     
