@@ -5,7 +5,7 @@ namespace IoT_College_Assignment.Entities.Implementations;
 
 public sealed class LocalNetworkDevice : ILocalNetworkDevice
 {
-    public Guid Id { get; init; } = Guid.NewGuid();
+    public Guid Id { get; init; }
     public string Nickname { get; set; } = string.Empty;
     public byte[] IP { get; set; } = new byte[4];
     public DeviceStatus Status { get; set; } = DeviceStatus.Offline;
