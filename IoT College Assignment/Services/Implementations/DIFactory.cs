@@ -1,5 +1,7 @@
 ﻿using IoT_College_Assignment.Entities.Implementations;
 using IoT_College_Assignment.Entities.Internal.Interfaces;
+using IoT_College_Assignment.Services.Implementations.Storage;
+using IoT_College_Assignment.Services.Internal.Interfaces;
 
 namespace IoT_College_Assignment.Services.Implementations;
 
@@ -25,4 +27,18 @@ public static class DIFactory
             Id = (Guid)id
         };
     }
+
+    /// <summary>
+    /// Generates an instance of persistent storage.
+    /// </summary>
+    /// <param name="serialiser">The serialiser used to format the input / output data with.</param>
+    /// <returns>The persistent storage instance.</returns>
+    public static IPersistentStorage GeneratePersistentStorage(IDataSerialiser serialiser) => new PersistentStorage(serialiser);
+    
+    /// <summary>
+    /// Generates an instance of a data serialiser.
+    /// </summary>
+    /// <typeparam name="T">The type of the data serialiser to generate.</typeparam>
+    /// <returns>The generated data serialiser.</returns>
+    public static IDataSerialiser GenerateDataSerialiser<T>() where T : IDataSerialiser => Activator.CreateInstance<T>();
 }
