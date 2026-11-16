@@ -26,9 +26,4 @@ public interface ILocalNetworkDevice
     /// The status of the device.
     /// </summary>
     DeviceStatus Status { get; set; }
-
-    /// <summary>
-    /// The connected sub-devices.
-    /// </summary>
-    IList<ILocalNetworkDevice> ConnectedDevices { get; init; }
 }
