@@ -131,7 +131,7 @@ public sealed class TerminalAddDevicePage : ITerminalPage
         {
             _device!.Nickname += keyInfo.KeyChar;
         }
-        else if (keyInfo.Key == ConsoleKey.Backspace && _device!.Nickname.Length != 0)
+        else if (keyInfo.Key == ConsoleKey.Backspace && !string.IsNullOrEmpty(_device!.Nickname))
         {
             _device!.Nickname = _device.Nickname[..^1];
         }
@@ -172,7 +172,7 @@ public sealed class TerminalAddDevicePage : ITerminalPage
             }
 
             // Erase
-            if (keyInfo.Key == ConsoleKey.Backspace && newIpCellValue.Length != 0)
+            if (keyInfo.Key == ConsoleKey.Backspace && !string.IsNullOrEmpty(newIpCellValue))
             {
                 Console.CursorLeft--;
                 Console.Write('_');
