@@ -46,7 +46,7 @@ public sealed class TerminalHomePage : ITerminalPage
             switch (userInput)
             {
                 case "1": TerminalNavigationStack.Push(_addDevicePage); break;
-                case "2": break;
+                case "2": TerminalNavigationStack.Push(new TerminalViewDevicePage(_deviceLookup)); break;
                 case "3": break;
                 case "4": break;
                 case "5": break;
