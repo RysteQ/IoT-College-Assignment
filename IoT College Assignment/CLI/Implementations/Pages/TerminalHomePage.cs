@@ -12,7 +12,6 @@ public sealed class TerminalHomePage : ITerminalPage
         int index = 1;
 
         _deviceLookup = new Dictionary<int, ILocalNetworkDevice>();
-        _addDevicePage = new();
 
         foreach (ILocalNetworkDevice device in devices)
         {
@@ -26,8 +25,6 @@ public sealed class TerminalHomePage : ITerminalPage
         ILocalNetworkDevice? newDevice = null;
         string userInput = string.Empty;
         bool running = true;
-
-        InitWindowInteractions();
 
         while (running)
         {
@@ -45,7 +42,14 @@ public sealed class TerminalHomePage : ITerminalPage
 
             switch (userInput)
             {
-                case "1": TerminalNavigationStack.Push(_addDevicePage); break;
+                case "1":
+                    TerminalAddDevicePage addDevicePage = new();
+
+                    addDevicePage.ClosingWindow += AddDevicePage_ClosingWindow;
+
+                    TerminalNavigationStack.Push(addDevicePage);
+                    
+                    break;
                 case "2": TerminalNavigationStack.Push(new TerminalViewDevicePage(_deviceLookup)); break;
                 case "3": break;
                 case "4": break;
@@ -70,12 +74,6 @@ public sealed class TerminalHomePage : ITerminalPage
     public void Close()
     {
         ClosingWindow.Invoke(this, EventArgs.Empty);
-    }
-
-    private void InitWindowInteractions()
-    {
-        _addDevicePage.ClosingWindow -= AddDevicePage_ClosingWindow;
-        _addDevicePage.ClosingWindow += AddDevicePage_ClosingWindow;
     }
 
     private void AddDevicePage_ClosingWindow(object? sender, EventArgs e)
@@ -190,8 +188,6 @@ public sealed class TerminalHomePage : ITerminalPage
     public event EventHandler ClosingWindow;
 
     private readonly IDictionary<int, ILocalNetworkDevice> _deviceLookup;
-
-    private readonly TerminalAddDevicePage _addDevicePage;
 
     private const int MAX_DEVICE_LOOKUP_ROWS = 18;
 }
