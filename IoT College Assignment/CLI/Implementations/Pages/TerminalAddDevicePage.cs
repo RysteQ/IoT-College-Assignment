@@ -25,13 +25,11 @@ public sealed class TerminalAddDevicePage : ITerminalPage
         {
             keyInfo = Console.ReadKey(true);
 
-            // If the escape if the user doesn't actually want a new device after all
             if (keyInfo.Key == ConsoleKey.Escape)
             {
                 QuitWithoutSaving();
             }
 
-            // Handles the cursor position and fields the user can access
             if (keyInfo.Key == ConsoleKey.UpArrow && currentField > 0)
             {
                 currentField--;
@@ -43,19 +41,16 @@ public sealed class TerminalAddDevicePage : ITerminalPage
                 Console.CursorTop++;
             }
 
-            // Device nickname
             if (currentField == 0)
             {
                 HandleNameEdit(keyInfo);
             }
 
-            // Device IP
             if (currentField == 1 && keyInfo.Key == ConsoleKey.Enter)
             {
                 HandleIpEdit(keyInfo);
             }
 
-            // Device Status
             if (currentField == 2)
             {
                 HandleDeviceStatusEdit(keyInfo);
@@ -148,7 +143,6 @@ public sealed class TerminalAddDevicePage : ITerminalPage
         {
             keyInfo = Console.ReadKey(true);
 
-            // Complete
             if (keyInfo.Key == ConsoleKey.Enter)
             {
                 if (int.Parse(newIpCellValue) > byte.MaxValue)
@@ -163,7 +157,6 @@ public sealed class TerminalAddDevicePage : ITerminalPage
                 break;
             }
 
-            // Append
             if (char.IsAsciiDigit(keyInfo.KeyChar) && newIpCellValue.Length < 3)
             {
                 newIpCellValue += keyInfo.KeyChar;
@@ -171,7 +164,6 @@ public sealed class TerminalAddDevicePage : ITerminalPage
                 Console.Write(keyInfo.KeyChar);
             }
 
-            // Erase
             if (keyInfo.Key == ConsoleKey.Backspace && !string.IsNullOrEmpty(newIpCellValue))
             {
                 Console.CursorLeft--;
