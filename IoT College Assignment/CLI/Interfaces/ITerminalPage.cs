@@ -18,5 +18,5 @@ public interface ITerminalPage
     /// <summary>
     /// The closing window event to signal any related actions that the window is closing.
     /// </summary>
-    event EventHandler ClosingWindow;
+    event EventHandler? ClosingWindow;
 }

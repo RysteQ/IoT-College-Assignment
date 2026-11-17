@@ -1,4 +1,5 @@
-﻿using IoT_College_Assignment.CLI.Interfaces;
+﻿using IoT_College_Assignment.CLI.Implementations.Events;
+using IoT_College_Assignment.CLI.Interfaces;
 using IoT_College_Assignment.Entities.Internal.Interfaces;
 using IoT_College_Assignment.Services.Implementations;
 
@@ -44,13 +45,7 @@ public sealed class TerminalHomePage : ITerminalPage
 
             switch (userInput)
             {
-                case "1":
-                    newDevice = DIFactory.GenerateLocalNetworkDevice();
-
-                    TerminalInterface.Push(_addDevicePage);
-
-                    break;
-
+                case "1": TerminalInterface.Push(_addDevicePage); break;
                 case "2": break;
                 case "3": break;
                 case "4": break;
@@ -84,9 +79,11 @@ public sealed class TerminalHomePage : ITerminalPage
 
     private void AddDevicePage_ClosingWindow(object? sender, EventArgs e)
     {
-        if (_addDevicePage.NewDevice != null)
+        AddedNewDeviceEventArgs newDeviceInfo = (AddedNewDeviceEventArgs)e;
+
+        if (newDeviceInfo.AddedNewDevice)
         {
-            _deviceLookup.Add(_deviceLookup.Count() + 1, _addDevicePage.NewDevice);
+            _deviceLookup.Add(_deviceLookup.Count() + 1, newDeviceInfo.NewDevice!);
         }
     }
 

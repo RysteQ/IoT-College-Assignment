@@ -1,4 +1,5 @@
-﻿using IoT_College_Assignment.CLI.Interfaces;
+﻿using IoT_College_Assignment.CLI.Implementations.Events;
+using IoT_College_Assignment.CLI.Interfaces;
 using IoT_College_Assignment.Entities.Internal.Enums;
 using IoT_College_Assignment.Entities.Internal.Interfaces;
 using IoT_College_Assignment.Services.Implementations;
@@ -73,7 +74,10 @@ public sealed class TerminalAddDevicePage : ITerminalPage
     
     public void Close()
     {
-        ClosingWindow.Invoke(this, EventArgs.Empty);
+        ClosingWindow?.Invoke(this, new AddedNewDeviceEventArgs()
+        {
+            NewDevice = _device
+        });
     }
 
     private void InitValues()
@@ -238,9 +242,7 @@ public sealed class TerminalAddDevicePage : ITerminalPage
         }
     }
 
-    public event EventHandler ClosingWindow;
-
-    public ILocalNetworkDevice? NewDevice { get => _device; }
+    public event EventHandler? ClosingWindow;
 
     private ILocalNetworkDevice? _device;
     private int _selectedIpCell;
