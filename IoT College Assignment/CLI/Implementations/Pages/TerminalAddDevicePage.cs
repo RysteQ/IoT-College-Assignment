@@ -64,7 +64,7 @@ public sealed class TerminalAddDevicePage : ITerminalPage
             ScreenRefresh(keyInfo, currentField);
         }
 
-        TerminalInterface.Pop();
+        TerminalNavigationStack.Pop();
     }
     
     public void Close()
@@ -117,7 +117,7 @@ public sealed class TerminalAddDevicePage : ITerminalPage
     private void QuitWithoutSaving()
     {
         _device = null;
-        TerminalInterface.Pop();
+        TerminalNavigationStack.Pop();
     }
 
     private void HandleNameEdit(ConsoleKeyInfo keyInfo)

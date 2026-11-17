@@ -2,7 +2,7 @@
 
 namespace IoT_College_Assignment.CLI.Implementations;
 
-public static class TerminalInterface
+public static class TerminalNavigationStack
 {
     public static void Push(ITerminalPage page)
     {
