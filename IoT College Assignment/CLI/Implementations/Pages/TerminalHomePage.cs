@@ -74,6 +74,7 @@ public sealed class TerminalHomePage : ITerminalPage
 
     private void InitWindowInteractions()
     {
+        _addDevicePage.ClosingWindow -= AddDevicePage_ClosingWindow;
         _addDevicePage.ClosingWindow += AddDevicePage_ClosingWindow;
     }
 
