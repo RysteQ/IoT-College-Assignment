@@ -52,14 +52,14 @@ public sealed class TerminalSelectDevicePage<T> : ITerminalPage where T : ITermi
 
             if (keyInfo.Key == ConsoleKey.Enter && !string.IsNullOrEmpty(userInput))
             {
-                TerminalNavigationStack.Push((T)Activator.CreateInstance(typeof(T), _localNetworkDevices[int.Parse(userInput)])!, true);
+                DisplayNextPage(_localNetworkDevices[int.Parse(userInput)]);
             }
         }
     }
 
     public void Close()
     {
-        ClosingWindow?.Invoke(this, EventArgs.Empty);
+        ClosingWindow?.Invoke(this, _nextPageClosingEventArgs);
     }
 
     private void InitScreen()
@@ -90,7 +90,23 @@ public sealed class TerminalSelectDevicePage<T> : ITerminalPage where T : ITermi
         Console.WriteLine("+=================================================================================+");
     }
 
+    private void DisplayNextPage(ILocalNetworkDevice device)
+    {
+        ITerminalPage page = (T)Activator.CreateInstance(typeof(T), device)!;
+
+        page.ClosingWindow += Page_ClosingWindow;
+
+        TerminalNavigationStack.Push(page, true);
+    }
+
+    private void Page_ClosingWindow(object? sender, EventArgs e)
+    {
+        _nextPageClosingEventArgs = e;
+    }
+
     public event EventHandler? ClosingWindow;
 
     private readonly IDictionary<int, ILocalNetworkDevice> _localNetworkDevices;
+
+    private EventArgs _nextPageClosingEventArgs;
 }

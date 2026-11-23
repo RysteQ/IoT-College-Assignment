@@ -61,7 +61,15 @@ public sealed class TerminalHomePage : ITerminalPage
 
                     break;
                 
-                case "4": break;
+                case "4":
+                    TerminalSelectDevicePage<TerminalDeleteDevicePage> deleteDevicePage = new(_deviceLookup);
+
+                    deleteDevicePage.ClosingWindow += DeleteDevicePage_ClosingWindow;
+
+                    TerminalNavigationStack.Push(deleteDevicePage);
+
+                    break;
+                
                 case "5": break;
                 case "6": break;
                 case "7": break;
@@ -94,6 +102,21 @@ public sealed class TerminalHomePage : ITerminalPage
             _deviceLookup.Add(_deviceLookup.Count() + 1, newDeviceInfo.NewDevice!);
         }
     }
+
+    private void DeleteDevicePage_ClosingWindow(object? sender, EventArgs e)
+    {
+        DeletedDeviceEventArgs deletedDeviceInfo;
+
+        if (e.GetType() != typeof(DeletedDeviceEventArgs))
+        {
+            return;
+        }
+
+        deletedDeviceInfo = (DeletedDeviceEventArgs)e;
+
+        _deviceLookup.Remove(_deviceLookup.ToList().First(record => record.Value.Id == deletedDeviceInfo.Id).Key);
+    }
+
 
     private void ClearScreen()
     {
