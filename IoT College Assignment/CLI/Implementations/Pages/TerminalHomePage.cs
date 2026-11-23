@@ -171,9 +171,8 @@ public sealed class TerminalHomePage : ITerminalPage
     {
         Console.WriteLine("+=================================================================================+");
         Console.WriteLine("| 1) Add Device   | 2) View Device     | 3) Update Device  | 4) Delete Device     |");
-        Console.WriteLine("| 5) Search ID    | 6) Search Range    | 7) Sort Ascending | 8) Sort Descending   |");
-        Console.WriteLine("| 9) Save to JSON | 10) Load from JSON | 11) Save to CSV   | 12) Load from CSV    |");
-        Console.WriteLine("| 13) Exit                                                                        |");
+        Console.WriteLine("| 5) Search Range | 6) Sort Ascending  | 7) Sort Descending| 8) Save to JSON      |");
+        Console.WriteLine("| 9) Load JSON    | 10) Save to CSV    | 11) Load CSV      | 12) Exit             |");
         Console.WriteLine("+=================================================================================+");
     }
 
