@@ -5,89 +5,19 @@ namespace IoT_College_Assignment.CLI.Implementations.Pages;
 
 public sealed class TerminalViewDevicePage : ITerminalPage
 {
-    public TerminalViewDevicePage(IDictionary<int, ILocalNetworkDevice> localNetworkDevices)
+    public TerminalViewDevicePage(ILocalNetworkDevice localNetworkDevice)
     {
-        _localNetworkDevices = localNetworkDevices;
+        _localNetworkDevice = localNetworkDevice;
     }
 
     public void Show()
     {
-        ConsoleKeyInfo keyInfo;
-        string userInput = string.Empty;
-
-        InitScreen();
-
-        while (true)
-        {
-            keyInfo = Console.ReadKey(true);
-
-            if (keyInfo.Key == ConsoleKey.Escape)
-            {
-                TerminalNavigationStack.Pop();
-            }
-
-            if (char.IsAsciiDigit(keyInfo.KeyChar) && keyInfo.KeyChar != '0' && userInput.Length != 10)
-            {
-                userInput += keyInfo.KeyChar;
-
-                if (int.Parse(userInput) > _localNetworkDevices.Count)
-                {
-                    userInput = _localNetworkDevices.Count.ToString();
-                }
-            }
-
-            if (keyInfo.Key == ConsoleKey.Backspace && !string.IsNullOrEmpty(userInput))
-            {
-                userInput = userInput[..^1];
-            }
-
-            Console.CursorLeft = 18;
-            Console.Write(string.Concat(userInput, string.Concat(Enumerable.Repeat(' ', 63 - userInput.Length))));
-            Console.CursorLeft = 18 + userInput.Length;
-
-            if (keyInfo.Key == ConsoleKey.Enter && !string.IsNullOrEmpty(userInput))
-            {
-                ClearScreen();
-                DisplayDeviceInfo(_localNetworkDevices[int.Parse(userInput)]);
-
-                userInput = string.Empty;
-                
-                InitScreen();
-            }
-        }
+        DisplayDeviceInfo(_localNetworkDevice);
     }
 
     public void Close()
     {
         ClosingWindow?.Invoke(this, EventArgs.Empty);
-    }
-
-    private void InitScreen()
-    {
-        ClearScreen();
-        DisplayHeader();
-        DisplayInput();
-
-        Console.CursorTop -= 2;
-        Console.CursorLeft = 18;
-    }
-
-    private void ClearScreen()
-    {
-        Console.Clear();
-    }
-
-    private void DisplayHeader()
-    {
-        Console.WriteLine("+=================================================================================+");
-        Console.WriteLine($"|                               Select Device ({_localNetworkDevices.Count}) {string.Concat(Enumerable.Repeat(' ', 32 - _localNetworkDevices.Count.ToString().Length))} |");
-        Console.WriteLine("+=================================================================================+");
-    }
-
-    private void DisplayInput()
-    {
-        Console.WriteLine("| Device Index ->                                                                 |");
-        Console.WriteLine("+=================================================================================+");
     }
 
     void DisplayDeviceInfo(ILocalNetworkDevice localNetworkDevice)
@@ -117,6 +47,8 @@ public sealed class TerminalViewDevicePage : ITerminalPage
         Console.CursorLeft = 43;
 
         Console.ReadKey(true);
+
+        TerminalNavigationStack.Pop(2);
     }
 
     private string FormatIpCell(byte ipCell)
@@ -126,5 +58,5 @@ public sealed class TerminalViewDevicePage : ITerminalPage
 
     public event EventHandler? ClosingWindow;
 
-    private readonly IDictionary<int, ILocalNetworkDevice> _localNetworkDevices;
+    private readonly ILocalNetworkDevice _localNetworkDevice;
 }

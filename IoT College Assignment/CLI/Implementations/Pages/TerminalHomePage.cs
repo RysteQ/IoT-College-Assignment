@@ -50,8 +50,17 @@ public sealed class TerminalHomePage : ITerminalPage
                     TerminalNavigationStack.Push(addDevicePage);
                     
                     break;
-                case "2": TerminalNavigationStack.Push(new TerminalViewDevicePage(_deviceLookup)); break;
-                case "3": break;
+
+                case "2":
+                    TerminalNavigationStack.Push(new TerminalSelectDevicePage<TerminalViewDevicePage>(_deviceLookup));
+                    
+                    break;
+                
+                case "3":
+                    TerminalNavigationStack.Push(new TerminalSelectDevicePage<TerminalUpdateDevicePage>(_deviceLookup));
+
+                    break;
+                
                 case "4": break;
                 case "5": break;
                 case "6": break;
