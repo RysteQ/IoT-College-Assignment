@@ -30,7 +30,7 @@ public sealed class TerminalHomePage : ITerminalPage
         {
             ClearScreen();
             DisplayHeader();
-            DisplayDevices(0, MAX_DEVICE_LOOKUP_ROWS);
+            DisplayDevices(_startSearchRange, MAX_DEVICE_LOOKUP_ROWS);
             DisplayMenu();
 
             userInput = GetMainScreenUserInput();
@@ -70,7 +70,15 @@ public sealed class TerminalHomePage : ITerminalPage
 
                     break;
                 
-                case "5": break;
+                case "5":
+                    TerminalSearchRangePage searchDeviceRangePage = new(_deviceLookup.Count);
+
+                    searchDeviceRangePage.ClosingWindow += SearchDeviceRangePage_ClosingWindow;
+
+                    TerminalNavigationStack.Push(searchDeviceRangePage);
+
+                    break;
+                
                 case "6": break;
                 case "7": break;
                 case "8": break;
@@ -93,31 +101,6 @@ public sealed class TerminalHomePage : ITerminalPage
         ClosingWindow.Invoke(this, EventArgs.Empty);
     }
 
-    private void AddDevicePage_ClosingWindow(object? sender, EventArgs e)
-    {
-        AddedNewDeviceEventArgs newDeviceInfo = (AddedNewDeviceEventArgs)e;
-
-        if (newDeviceInfo.AddedNewDevice)
-        {
-            _deviceLookup.Add(_deviceLookup.Count() + 1, newDeviceInfo.NewDevice!);
-        }
-    }
-
-    private void DeleteDevicePage_ClosingWindow(object? sender, EventArgs e)
-    {
-        DeletedDeviceEventArgs deletedDeviceInfo;
-
-        if (e.GetType() != typeof(DeletedDeviceEventArgs))
-        {
-            return;
-        }
-
-        deletedDeviceInfo = (DeletedDeviceEventArgs)e;
-
-        _deviceLookup.Remove(_deviceLookup.ToList().First(record => record.Value.Id == deletedDeviceInfo.Id).Key);
-    }
-
-
     private void ClearScreen()
     {
         Console.Clear();
@@ -137,6 +120,11 @@ public sealed class TerminalHomePage : ITerminalPage
             Console.WriteLine("|                             ... Nothing to show ...                             |");
 
             return;
+        }
+
+        if (indexToStartFrom > 1)
+        {
+            Console.WriteLine("| ..... | ....................................... | ............... | ........... |");
         }
 
         for (int i = indexToStartFrom; i < indexToStartFrom + maxDevicesToDisplay; i++)
@@ -216,9 +204,42 @@ public sealed class TerminalHomePage : ITerminalPage
         return toReturn;
     }
 
+    private void AddDevicePage_ClosingWindow(object? sender, EventArgs e)
+    {
+        AddedNewDeviceEventArgs newDeviceInfo = (AddedNewDeviceEventArgs)e;
+
+        if (newDeviceInfo.AddedNewDevice)
+        {
+            _deviceLookup.Add(_deviceLookup.Count() + 1, newDeviceInfo.NewDevice!);
+        }
+    }
+
+    private void DeleteDevicePage_ClosingWindow(object? sender, EventArgs e)
+    {
+        DeletedDeviceEventArgs deletedDeviceInfo;
+
+        if (e.GetType() != typeof(DeletedDeviceEventArgs))
+        {
+            return;
+        }
+
+        deletedDeviceInfo = (DeletedDeviceEventArgs)e;
+
+        _deviceLookup.Remove(_deviceLookup.ToList().First(record => record.Value.Id == deletedDeviceInfo.Id).Key);
+    }
+
+    private void SearchDeviceRangePage_ClosingWindow(object? sender, EventArgs e)
+    {
+        SearchRangeEventArgs searchRange = (SearchRangeEventArgs)e;
+
+        _startSearchRange = searchRange.StartIndex;
+    }
+
     public event EventHandler ClosingWindow;
 
     private readonly IDictionary<int, ILocalNetworkDevice> _deviceLookup;
 
     private const int MAX_DEVICE_LOOKUP_ROWS = 18;
+
+    private int _startSearchRange = 0;
 }
