@@ -1,7 +1,7 @@
-﻿using IoT_College_Assignment.CLI.Implementations.Events;
+﻿using IoT_College_Assignment.CLI.Enums;
+using IoT_College_Assignment.CLI.Implementations.Events;
 using IoT_College_Assignment.CLI.Interfaces;
 using IoT_College_Assignment.Entities.Internal.Interfaces;
-using IoT_College_Assignment.Services.Implementations;
 
 namespace IoT_College_Assignment.CLI.Implementations.Pages;
 
@@ -12,6 +12,8 @@ public sealed class TerminalHomePage : ITerminalPage
         int index = 1;
 
         _deviceLookup = new Dictionary<int, ILocalNetworkDevice>();
+        _sortingMethod = SortingMethod.Ascending;
+        _sortingProperty = SortingProperty.Id;
 
         foreach (ILocalNetworkDevice device in devices)
         {
@@ -22,7 +24,6 @@ public sealed class TerminalHomePage : ITerminalPage
 
     public void Show()
     {
-        ILocalNetworkDevice? newDevice = null;
         string userInput = string.Empty;
         bool running = true;
 
@@ -30,7 +31,8 @@ public sealed class TerminalHomePage : ITerminalPage
         {
             ClearScreen();
             DisplayHeader();
-            DisplayDevices(_startSearchRange, MAX_DEVICE_LOOKUP_ROWS);
+            SortDevices();
+            DisplayDevices();
             DisplayMenu();
 
             userInput = GetMainScreenUserInput();
@@ -79,14 +81,21 @@ public sealed class TerminalHomePage : ITerminalPage
 
                     break;
                 
-                case "6": break;
+                case "6":
+                    TerminalSortPage sortPage = new(_sortingMethod, _sortingProperty);
+
+                    sortPage.ClosingWindow += SortPage_ClosingWindow;
+
+                    TerminalNavigationStack.Push(sortPage);
+
+                    break;
+
                 case "7": break;
                 case "8": break;
                 case "9": break;
                 case "10": break;
                 case "11": break;
-                case "12": break;
-                case "13":
+                case "12":
                     ClearScreen();
 
                     running = false;
@@ -98,7 +107,7 @@ public sealed class TerminalHomePage : ITerminalPage
 
     public void Close()
     {
-        ClosingWindow.Invoke(this, EventArgs.Empty);
+        ClosingWindow?.Invoke(this, EventArgs.Empty);
     }
 
     private void ClearScreen()
@@ -113,7 +122,7 @@ public sealed class TerminalHomePage : ITerminalPage
         Console.WriteLine("+-------+-----------------------------------------+-----------------+-------------+");
     }
 
-    private void DisplayDevices(int indexToStartFrom, int maxDevicesToDisplay)
+    private void DisplayDevices()
     {
         if (!_deviceLookup.Any())
         {
@@ -122,12 +131,12 @@ public sealed class TerminalHomePage : ITerminalPage
             return;
         }
 
-        if (indexToStartFrom > 1)
+        if (_startSearchRange > 1)
         {
             Console.WriteLine("| ..... | ....................................... | ............... | ........... |");
         }
 
-        for (int i = indexToStartFrom; i < indexToStartFrom + maxDevicesToDisplay; i++)
+        for (int i = _startSearchRange; i < _startSearchRange + MAX_DEVICE_LOOKUP_ROWS; i++)
         {
             if (!_deviceLookup.ContainsKey(i))
             {
@@ -137,7 +146,7 @@ public sealed class TerminalHomePage : ITerminalPage
             DisplayDevice(_deviceLookup[i], i);
         }
 
-        if (indexToStartFrom + maxDevicesToDisplay < _deviceLookup.Count)
+        if (_startSearchRange + MAX_DEVICE_LOOKUP_ROWS < _deviceLookup.Count)
         {
             Console.WriteLine("| ..... | ....................................... | ............... | ........... |");
         }
@@ -159,8 +168,8 @@ public sealed class TerminalHomePage : ITerminalPage
     {
         Console.WriteLine("+=================================================================================+");
         Console.WriteLine("| 1) Add Device   | 2) View Device     | 3) Update Device  | 4) Delete Device     |");
-        Console.WriteLine("| 5) Search Range | 6) Sort Ascending  | 7) Sort Descending| 8) Save to JSON      |");
-        Console.WriteLine("| 9) Load JSON    | 10) Save to CSV    | 11) Load CSV      | 12) Exit             |");
+        Console.WriteLine("| 5) Search Range | 6) Sort            | 7) Save to JSON   | 8) Load from JSON    |");
+        Console.WriteLine("| 9) Save to CSV  | 10) Load from CSV  | 11) Exit                                 |");
         Console.WriteLine("+=================================================================================+");
     }
 
@@ -204,6 +213,37 @@ public sealed class TerminalHomePage : ITerminalPage
         return toReturn;
     }
 
+    private void SortDevices()
+    {
+        IEnumerable<ILocalNetworkDevice> sortedDevices = [];
+
+        if (_sortingMethod == SortingMethod.Ascending)
+        {
+            switch (_sortingProperty)
+            {
+                case SortingProperty.Id: sortedDevices = [.. _deviceLookup.Values.OrderBy(selector => selector.Id)]; break;
+                case SortingProperty.Nickname: sortedDevices = [.. _deviceLookup.Values.OrderBy(selector => selector.Nickname)]; break;
+                case SortingProperty.Ip: sortedDevices = [.. _deviceLookup.Values.OrderBy(selector => selector.IP)]; break;
+                case SortingProperty.Status: sortedDevices = [.. _deviceLookup.Values.OrderBy(selector => selector.Status)]; break;
+            }
+        }
+        else
+        {
+            switch (_sortingProperty)
+            {
+                case SortingProperty.Id: sortedDevices = [.. _deviceLookup.Values.OrderByDescending(selector => selector.Id)]; break;
+                case SortingProperty.Nickname: sortedDevices = [.. _deviceLookup.Values.OrderByDescending(selector => selector.Nickname)]; break;
+                case SortingProperty.Ip: sortedDevices = [.. _deviceLookup.Values.OrderByDescending(selector => selector.IP)]; break;
+                case SortingProperty.Status: sortedDevices = [.. _deviceLookup.Values.OrderByDescending(selector => selector.Status)]; break;
+            }
+        }
+
+        for (int i = 0; i < sortedDevices.Count(); i++)
+        {
+            _deviceLookup[i + 1] = sortedDevices.ElementAt(i);
+        }
+    }
+
     private void AddDevicePage_ClosingWindow(object? sender, EventArgs e)
     {
         AddedNewDeviceEventArgs newDeviceInfo = (AddedNewDeviceEventArgs)e;
@@ -235,11 +275,28 @@ public sealed class TerminalHomePage : ITerminalPage
         _startSearchRange = searchRange.StartIndex;
     }
 
-    public event EventHandler ClosingWindow;
+    private void SortPage_ClosingWindow(object? sender, EventArgs e)
+    {
+        SortFieldEventArgs sorting;
+
+        if (e.GetType() != typeof(SortFieldEventArgs))
+        {
+            return;
+        }
+
+        sorting = (SortFieldEventArgs)e;
+
+        _sortingMethod = sorting.Method;
+        _sortingProperty = sorting.Property;
+    }
+
+    public event EventHandler? ClosingWindow;
 
     private readonly IDictionary<int, ILocalNetworkDevice> _deviceLookup;
 
     private const int MAX_DEVICE_LOOKUP_ROWS = 18;
 
     private int _startSearchRange = 0;
+    private SortingMethod _sortingMethod;
+    private SortingProperty _sortingProperty;
 }
