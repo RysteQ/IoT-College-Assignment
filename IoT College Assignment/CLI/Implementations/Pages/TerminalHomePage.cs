@@ -2,6 +2,9 @@
 using IoT_College_Assignment.CLI.Implementations.Events;
 using IoT_College_Assignment.CLI.Interfaces;
 using IoT_College_Assignment.Entities.Internal.Interfaces;
+using IoT_College_Assignment.Services.Implementations;
+using IoT_College_Assignment.Services.Implementations.Storage.DataSerialisers;
+using IoT_College_Assignment.Services.Internal.Interfaces;
 
 namespace IoT_College_Assignment.CLI.Implementations.Pages;
 
@@ -90,8 +93,18 @@ public sealed class TerminalHomePage : ITerminalPage
 
                     break;
 
-                case "7": break;
-                case "8": break;
+                case "7":
+                    TerminalGetGenericInputPage getGenericInputPage = new("Filename:");
+
+                    getGenericInputPage.ClosingWindow += GetSaveFilename_ClosingWindow;
+
+                    TerminalNavigationStack.Push(getGenericInputPage);
+
+                    break;
+                
+                case "8":
+                    break;
+                
                 case "9": break;
                 case "10": break;
                 case "11": break;
@@ -258,6 +271,11 @@ public sealed class TerminalHomePage : ITerminalPage
     {
         DeletedDeviceEventArgs deletedDeviceInfo;
 
+        if (e == null)
+        {
+            return;
+        }
+
         if (e.GetType() != typeof(DeletedDeviceEventArgs))
         {
             return;
@@ -288,6 +306,25 @@ public sealed class TerminalHomePage : ITerminalPage
 
         _sortingMethod = sorting.Method;
         _sortingProperty = sorting.Property;
+    }
+
+    private void GetSaveFilename_ClosingWindow(object? sender, EventArgs e)
+    {
+        IPersistentStorage persistentStorage;
+        GenericInputEventArgs inputArgs = (GenericInputEventArgs)e;
+        string filename = inputArgs.Input;
+
+        if (string.IsNullOrEmpty(filename))
+        {
+            Console.Beep();
+
+            return;
+        }
+
+        filename += ".json";
+
+        persistentStorage = DIFactory.GeneratePersistentStorage(DIFactory.GenerateDataSerialiser<JsonDataSerialiser>());
+        persistentStorage.SaveDataToFile(filename, _deviceLookup.Values);
     }
 
     public event EventHandler? ClosingWindow;
