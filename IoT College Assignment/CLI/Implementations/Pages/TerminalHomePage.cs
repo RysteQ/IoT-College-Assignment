@@ -113,8 +113,7 @@ public sealed class TerminalHomePage : ITerminalPage
                 
                 case "9": break;
                 case "10": break;
-                case "11": break;
-                case "12":
+                case "11":
                     ClearScreen();
 
                     running = false;
