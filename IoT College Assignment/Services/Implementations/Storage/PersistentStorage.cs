@@ -18,11 +18,15 @@ public sealed class PersistentStorage : IPersistentStorage
 
         if (!File.Exists(filepath))
         {
+            Logger.LogError($"The file '{filename}' was not found in the directory '{path}'.");
+
             throw new FileNotFoundException($"The file '{filename}' was not found in the directory '{path}'.");
         }
 
         filedata = File.ReadAllText(filepath);
         toReturn = DataSerialiser.Deserialise(filedata);
+
+        Logger.LogMessage($"Read file {filepath}");
 
         return toReturn;
     }
@@ -36,8 +40,10 @@ public sealed class PersistentStorage : IPersistentStorage
 
         if (File.Exists(filepath))
         {
-            // TODO - Add logger here later, well, amongst other places as well, but whatever, it is of less importance as of now.
+            Logger.LogWarning($"The file '{filename}' was already found in the directory '{path}'. Overwritting file");
         }
+
+        Logger.LogMessage($"Wrote to file {filepath}");
 
         File.WriteAllText(filepath, serialisedData);
     }
