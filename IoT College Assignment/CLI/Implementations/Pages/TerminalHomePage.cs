@@ -94,15 +94,21 @@ public sealed class TerminalHomePage : ITerminalPage
                     break;
 
                 case "7":
-                    TerminalGetGenericInputPage getGenericInputPage = new("Filename:");
+                    TerminalGetGenericInputPage getGenericInputForSavePage = new("Filename:");
 
-                    getGenericInputPage.ClosingWindow += GetSaveFilename_ClosingWindow;
+                    getGenericInputForSavePage.ClosingWindow += GetSaveFilename_ClosingWindow;
 
-                    TerminalNavigationStack.Push(getGenericInputPage);
+                    TerminalNavigationStack.Push(getGenericInputForSavePage);
 
                     break;
                 
                 case "8":
+                    TerminalGetGenericInputPage getGenericInputForLoadPage = new("Filename:");
+
+                    getGenericInputForLoadPage.ClosingWindow += GetLoadFilename_ClosingWindow;
+
+                    TerminalNavigationStack.Push(getGenericInputForLoadPage);
+
                     break;
                 
                 case "9": break;
@@ -325,6 +331,35 @@ public sealed class TerminalHomePage : ITerminalPage
 
         persistentStorage = DIFactory.GeneratePersistentStorage(DIFactory.GenerateDataSerialiser<JsonDataSerialiser>());
         persistentStorage.SaveDataToFile(filename, _deviceLookup.Values);
+    }
+
+    private void GetLoadFilename_ClosingWindow(object? sender, EventArgs e)
+    {
+        IPersistentStorage persistentStorage;
+        IEnumerable<ILocalNetworkDevice> loadedDevices;
+        GenericInputEventArgs inputArgs = (GenericInputEventArgs)e;
+        string filename = inputArgs.Input;
+
+        if (string.IsNullOrEmpty(filename))
+        {
+            Console.Beep();
+
+            return;
+        }
+
+        filename += ".json";
+
+        persistentStorage = DIFactory.GeneratePersistentStorage(DIFactory.GenerateDataSerialiser<JsonDataSerialiser>());
+        loadedDevices = persistentStorage.LoadDataFromFile(filename);
+
+        _deviceLookup.Clear();
+
+        for (int i = 0; i < loadedDevices.Count(); i++)
+        {
+            _deviceLookup[i + 1] = loadedDevices.ElementAt(i);
+        }
+
+        SortDevices();
     }
 
     public event EventHandler? ClosingWindow;
