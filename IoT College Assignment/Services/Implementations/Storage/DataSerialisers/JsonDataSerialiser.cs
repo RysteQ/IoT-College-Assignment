@@ -1,4 +1,5 @@
-﻿using IoT_College_Assignment.Entities.Internal.Interfaces;
+﻿using IoT_College_Assignment.Entities.Implementations;
+using IoT_College_Assignment.Entities.Internal.Interfaces;
 using IoT_College_Assignment.Services.Internal.Interfaces;
 using System.Text.Json;
 
@@ -18,6 +19,6 @@ public sealed class JsonDataSerialiser : IDataSerialiser
             throw new ArgumentException("Data cannot be null or empty.", nameof(data));
         }
 
-        return JsonSerializer.Deserialize<IEnumerable<ILocalNetworkDevice>>(data) ?? [];
+        return JsonSerializer.Deserialize<IEnumerable<LocalNetworkDevice>>(data) ?? [];
     }
 }
