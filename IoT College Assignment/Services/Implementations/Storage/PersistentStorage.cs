@@ -31,6 +31,11 @@ public sealed class PersistentStorage : IPersistentStorage
         return toReturn;
     }
 
+    public IEnumerable<ILocalNetworkDevice> LoadDataFromFile(string filename)
+    {
+        return LoadDataFromFile(Directory.GetCurrentDirectory(), filename);
+    }
+
     public void SaveDataToFile(string path, string filename, IEnumerable<ILocalNetworkDevice> data)
     {
         string filepath = Path.Combine(path, filename);
@@ -46,6 +51,11 @@ public sealed class PersistentStorage : IPersistentStorage
         Logger.LogMessage($"Wrote to file {filepath}");
 
         File.WriteAllText(filepath, serialisedData);
+    }
+
+    public void SaveDataToFile(string filename, IEnumerable<ILocalNetworkDevice> data)
+    {
+        SaveDataToFile(Directory.GetCurrentDirectory(), filename, data);
     }
 
     public IDataSerialiser DataSerialiser { get; set; }
