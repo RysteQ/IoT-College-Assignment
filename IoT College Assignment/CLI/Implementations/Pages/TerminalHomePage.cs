@@ -94,25 +94,41 @@ public sealed class TerminalHomePage : ITerminalPage
                     break;
 
                 case "7":
-                    TerminalGetGenericInputPage getGenericInputForSavePage = new("Filename:");
+                    TerminalGetGenericInputPage getGenericInputForJsonSavePage = new("Filename:");
 
-                    getGenericInputForSavePage.ClosingWindow += GetSaveFilename_ClosingWindow;
+                    getGenericInputForJsonSavePage.ClosingWindow += GetSaveFilenameForJSON_ClosingWindow;
 
-                    TerminalNavigationStack.Push(getGenericInputForSavePage);
+                    TerminalNavigationStack.Push(getGenericInputForJsonSavePage);
 
                     break;
                 
                 case "8":
-                    TerminalGetGenericInputPage getGenericInputForLoadPage = new("Filename:");
+                    TerminalGetGenericInputPage getGenericInputForJsonLoadPage = new("Filename:");
 
-                    getGenericInputForLoadPage.ClosingWindow += GetLoadFilename_ClosingWindow;
+                    getGenericInputForJsonLoadPage.ClosingWindow += GetLoadFilenameForJSON_ClosingWindow;
 
-                    TerminalNavigationStack.Push(getGenericInputForLoadPage);
+                    TerminalNavigationStack.Push(getGenericInputForJsonLoadPage);
 
                     break;
                 
-                case "9": break;
-                case "10": break;
+                case "9":
+                    TerminalGetGenericInputPage getGenericInputForCsvSavePage = new("Filename:");
+
+                    getGenericInputForCsvSavePage.ClosingWindow += GetSaveFilenameForCSV_ClosingWindow;
+
+                    TerminalNavigationStack.Push(getGenericInputForCsvSavePage);
+
+                    break;
+
+                case "10":
+                    TerminalGetGenericInputPage getGenericInputForCsvLoadPage = new("Filename:");
+
+                    getGenericInputForCsvLoadPage.ClosingWindow += GetLoadFilenameForCSV_ClosingWindow;
+
+                    TerminalNavigationStack.Push(getGenericInputForCsvLoadPage);
+
+                    break;
+
                 case "11":
                     ClearScreen();
 
@@ -313,7 +329,7 @@ public sealed class TerminalHomePage : ITerminalPage
         _sortingProperty = sorting.Property;
     }
 
-    private void GetSaveFilename_ClosingWindow(object? sender, EventArgs e)
+    private void GetSaveFilenameForJSON_ClosingWindow(object? sender, EventArgs e)
     {
         IPersistentStorage persistentStorage;
         GenericInputEventArgs inputArgs = (GenericInputEventArgs)e;
@@ -332,7 +348,7 @@ public sealed class TerminalHomePage : ITerminalPage
         persistentStorage.SaveDataToFile(filename, _deviceLookup.Values);
     }
 
-    private void GetLoadFilename_ClosingWindow(object? sender, EventArgs e)
+    private void GetLoadFilenameForJSON_ClosingWindow(object? sender, EventArgs e)
     {
         IPersistentStorage persistentStorage;
         IEnumerable<ILocalNetworkDevice> loadedDevices;
@@ -349,6 +365,54 @@ public sealed class TerminalHomePage : ITerminalPage
         filename += ".json";
 
         persistentStorage = DIFactory.GeneratePersistentStorage(DIFactory.GenerateDataSerialiser<JsonDataSerialiser>());
+        loadedDevices = persistentStorage.LoadDataFromFile(filename);
+
+        _deviceLookup.Clear();
+
+        for (int i = 0; i < loadedDevices.Count(); i++)
+        {
+            _deviceLookup[i + 1] = loadedDevices.ElementAt(i);
+        }
+
+        SortDevices();
+    }
+
+    private void GetSaveFilenameForCSV_ClosingWindow(object? sender, EventArgs e)
+    {
+        IPersistentStorage persistentStorage;
+        GenericInputEventArgs inputArgs = (GenericInputEventArgs)e;
+        string filename = inputArgs.Input;
+
+        if (string.IsNullOrEmpty(filename))
+        {
+            Console.Beep();
+
+            return;
+        }
+
+        filename += ".csv";
+
+        persistentStorage = DIFactory.GeneratePersistentStorage(DIFactory.GenerateDataSerialiser<CsvDataSerialiser>());
+        persistentStorage.SaveDataToFile(filename, _deviceLookup.Values);
+    }
+
+    private void GetLoadFilenameForCSV_ClosingWindow(object? sender, EventArgs e)
+    {
+        IPersistentStorage persistentStorage;
+        IEnumerable<ILocalNetworkDevice> loadedDevices;
+        GenericInputEventArgs inputArgs = (GenericInputEventArgs)e;
+        string filename = inputArgs.Input;
+
+        if (string.IsNullOrEmpty(filename))
+        {
+            Console.Beep();
+
+            return;
+        }
+
+        filename += ".csv";
+
+        persistentStorage = DIFactory.GeneratePersistentStorage(DIFactory.GenerateDataSerialiser<CsvDataSerialiser>());
         loadedDevices = persistentStorage.LoadDataFromFile(filename);
 
         _deviceLookup.Clear();
