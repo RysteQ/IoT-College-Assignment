@@ -22,7 +22,7 @@ public sealed class TerminalGetGenericInputPage : ITerminalPage
 
             keyInfo = Console.ReadKey(true);
 
-            if (char.IsAscii(keyInfo.KeyChar) && keyInfo.Key != ConsoleKey.Enter && _input.Length + _prompt.Length != 78)
+            if (char.IsAsciiLetter(keyInfo.KeyChar) && keyInfo.Key != ConsoleKey.Enter && _input.Length + _prompt.Length != 78)
             {
                 _input += keyInfo.KeyChar;
             }
@@ -68,7 +68,7 @@ public sealed class TerminalGetGenericInputPage : ITerminalPage
     private void MoveCursor()
     {
         Console.CursorTop = 1;
-        Console.CursorLeft = 4 + _prompt.Length + _input.Length;
+        Console.CursorLeft = 3 + _prompt.Length + _input.Length;
     }
 
     public event EventHandler? ClosingWindow;
