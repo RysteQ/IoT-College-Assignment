@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="IoT College Assignment/IoT College Assignment.csproj" />
+  <Project Path="Tests/Tests.csproj" Id="0d7af828-c3eb-494d-9694-1d721207a75d" />
 </Solution>
