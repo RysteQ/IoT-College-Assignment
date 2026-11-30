@@ -4,6 +4,7 @@ using IoT_College_Assignment.CLI.Interfaces;
 using IoT_College_Assignment.Entities.Internal.Interfaces;
 using IoT_College_Assignment.Services.Implementations;
 using IoT_College_Assignment.Services.Implementations.Storage.DataSerialisers;
+using IoT_College_Assignment.Services.Implementations.Storage.IOFileHandlers;
 using IoT_College_Assignment.Services.Internal.Interfaces;
 
 namespace IoT_College_Assignment.CLI.Implementations.Pages;
@@ -344,7 +345,7 @@ public sealed class TerminalHomePage : ITerminalPage
 
         filename += ".json";
 
-        persistentStorage = DIFactory.GeneratePersistentStorage(DIFactory.GenerateDataSerialiser<JsonDataSerialiser>());
+        persistentStorage = DIFactory.GeneratePersistentStorage(DIFactory.GenerateDataSerialiser<JsonDataSerialiser>(), DIFactory.GenerateFileAccess<DiskFileHandler>());
         persistentStorage.SaveDataToFile(filename, _deviceLookup.Values);
     }
 
@@ -364,7 +365,7 @@ public sealed class TerminalHomePage : ITerminalPage
 
         filename += ".json";
 
-        persistentStorage = DIFactory.GeneratePersistentStorage(DIFactory.GenerateDataSerialiser<JsonDataSerialiser>());
+        persistentStorage = DIFactory.GeneratePersistentStorage(DIFactory.GenerateDataSerialiser<JsonDataSerialiser>(), DIFactory.GenerateFileAccess<DiskFileHandler>());
         loadedDevices = persistentStorage.LoadDataFromFile(filename);
 
         _deviceLookup.Clear();
@@ -392,7 +393,7 @@ public sealed class TerminalHomePage : ITerminalPage
 
         filename += ".csv";
 
-        persistentStorage = DIFactory.GeneratePersistentStorage(DIFactory.GenerateDataSerialiser<CsvDataSerialiser>());
+        persistentStorage = DIFactory.GeneratePersistentStorage(DIFactory.GenerateDataSerialiser<CsvDataSerialiser>(), DIFactory.GenerateFileAccess<DiskFileHandler>());
         persistentStorage.SaveDataToFile(filename, _deviceLookup.Values);
     }
 
@@ -412,7 +413,7 @@ public sealed class TerminalHomePage : ITerminalPage
 
         filename += ".csv";
 
-        persistentStorage = DIFactory.GeneratePersistentStorage(DIFactory.GenerateDataSerialiser<CsvDataSerialiser>());
+        persistentStorage = DIFactory.GeneratePersistentStorage(DIFactory.GenerateDataSerialiser<CsvDataSerialiser>(), DIFactory.GenerateFileAccess<DiskFileHandler>());
         loadedDevices = persistentStorage.LoadDataFromFile(filename);
 
         _deviceLookup.Clear();

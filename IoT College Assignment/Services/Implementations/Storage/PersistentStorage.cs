@@ -1,13 +1,15 @@
 ﻿using IoT_College_Assignment.Entities.Internal.Interfaces;
 using IoT_College_Assignment.Services.Internal.Interfaces;
+using System.Text;
 
 namespace IoT_College_Assignment.Services.Implementations.Storage;
 
 public sealed class PersistentStorage : IPersistentStorage
 {
-    public PersistentStorage(IDataSerialiser dataSerialiser)
+    public PersistentStorage(IDataSerialiser dataSerialiser, IFileAccess fileAccess)
     {
         DataSerialiser = dataSerialiser;
+        FileAccess = fileAccess;
     }
 
     public IEnumerable<ILocalNetworkDevice> LoadDataFromFile(string path, string filename)
@@ -16,14 +18,12 @@ public sealed class PersistentStorage : IPersistentStorage
         string filedata = string.Empty;
         IEnumerable<ILocalNetworkDevice> toReturn;
 
-        if (!File.Exists(filepath))
+        if (!FileAccess.Exists(filepath))
         {
             Logger.LogError($"The file '{filename}' was not found in the directory '{path}'.");
-
-            throw new FileNotFoundException($"The file '{filename}' was not found in the directory '{path}'.");
         }
 
-        filedata = File.ReadAllText(filepath);
+        filedata = Encoding.ASCII.GetString(FileAccess.ReadAllBytes(filepath));
         toReturn = DataSerialiser.Deserialise(filedata);
 
         Logger.LogMessage($"Read file {filepath}");
@@ -43,14 +43,14 @@ public sealed class PersistentStorage : IPersistentStorage
 
         serialisedData = DataSerialiser.Serialise(data);
 
-        if (File.Exists(filepath))
+        if (FileAccess.Exists(filepath))
         {
             Logger.LogWarning($"The file '{filename}' was already found in the directory '{path}'. Overwritting file");
         }
 
         Logger.LogMessage($"Wrote to file {filepath}");
 
-        File.WriteAllText(filepath, serialisedData);
+        FileAccess.WriteAllBytes(filepath, Encoding.ASCII.GetBytes(serialisedData));
     }
 
     public void SaveDataToFile(string filename, IEnumerable<ILocalNetworkDevice> data)
@@ -59,4 +59,5 @@ public sealed class PersistentStorage : IPersistentStorage
     }
 
     public IDataSerialiser DataSerialiser { get; set; }
+    public IFileAccess FileAccess { get; set; }
 }

@@ -44,4 +44,6 @@ public interface IPersistentStorage
     /// <b>Warning:</b> This property should be initialised before using the persistent storage methods.
     /// </summary>
     IDataSerialiser DataSerialiser { get; set; }
+
+    IFileAccess FileAccess { get; set; }
 }

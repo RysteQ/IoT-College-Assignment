@@ -32,8 +32,9 @@ public static class DIFactory
     /// Generates an instance of persistent storage.
     /// </summary>
     /// <param name="serialiser">The serialiser used to format the input / output data with.</param>
+    /// <param name="fileAccess">The file accessor meant to interact with the file IO system.</param>
     /// <returns>The persistent storage instance.</returns>
-    public static IPersistentStorage GeneratePersistentStorage(IDataSerialiser serialiser) => new PersistentStorage(serialiser);
+    public static IPersistentStorage GeneratePersistentStorage(IDataSerialiser serialiser, IFileAccess fileAccess) => new PersistentStorage(serialiser, fileAccess);
     
     /// <summary>
     /// Generates an instance of a data serialiser.
@@ -41,4 +42,11 @@ public static class DIFactory
     /// <typeparam name="T">The type of the data serialiser to generate.</typeparam>
     /// <returns>The generated data serialiser.</returns>
     public static IDataSerialiser GenerateDataSerialiser<T>() where T : IDataSerialiser => Activator.CreateInstance<T>();
+
+    /// <summary>
+    /// Generates an instance of a file accessor.
+    /// </summary>
+    /// <typeparam name="T">The type of the file accessor to generate.</typeparam>
+    /// <returns>The generated file accessor.</returns>
+    public static IFileAccess GenerateFileAccess<T>() where T : IFileAccess => Activator.CreateInstance<T>();
 }
