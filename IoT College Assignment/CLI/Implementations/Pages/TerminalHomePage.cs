@@ -338,6 +338,7 @@ public sealed class TerminalHomePage : ITerminalPage
 
         if (string.IsNullOrEmpty(filename))
         {
+            Logger.LogWarning("User tried to enter an empty filename for JSON save operation.");
             Console.Beep();
 
             return;
@@ -358,6 +359,7 @@ public sealed class TerminalHomePage : ITerminalPage
 
         if (string.IsNullOrEmpty(filename))
         {
+            Logger.LogWarning("User tried to enter an empty filename for JSON load operation.");
             Console.Beep();
 
             return;
@@ -386,6 +388,7 @@ public sealed class TerminalHomePage : ITerminalPage
 
         if (string.IsNullOrEmpty(filename))
         {
+            Logger.LogWarning("User tried to enter an empty filename for CSV save operation.");
             Console.Beep();
 
             return;
@@ -406,6 +409,7 @@ public sealed class TerminalHomePage : ITerminalPage
 
         if (string.IsNullOrEmpty(filename))
         {
+            Logger.LogWarning("User tried to enter an empty filename for CSV load operation.");
             Console.Beep();
 
             return;
