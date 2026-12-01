@@ -391,7 +391,7 @@ public sealed class TerminalHomePage : ITerminalPage
             return;
         }
 
-        filename += ".csv";
+        filename += ".txt";
 
         persistentStorage = DIFactory.GeneratePersistentStorage(DIFactory.GenerateDataSerialiser<CsvDataSerialiser>(), DIFactory.GenerateFileAccess<DiskFileHandler>());
         persistentStorage.SaveDataToFile(filename, _deviceLookup.Values);
@@ -411,7 +411,7 @@ public sealed class TerminalHomePage : ITerminalPage
             return;
         }
 
-        filename += ".csv";
+        filename += ".txt";
 
         persistentStorage = DIFactory.GeneratePersistentStorage(DIFactory.GenerateDataSerialiser<CsvDataSerialiser>(), DIFactory.GenerateFileAccess<DiskFileHandler>());
         loadedDevices = persistentStorage.LoadDataFromFile(filename);
