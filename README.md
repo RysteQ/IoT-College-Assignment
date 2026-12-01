@@ -16,9 +16,9 @@ The architecture of this application is separated into two distinct sections, th
 
 The services are much simpler, more relying on proper **Dependency Injection** with interfaces to abstract the internal implementations from the classes that invoke the wanted functionality. Lastly, there is also the **Facade** pattern inside the **IPersistentStorage** implementation, as well as a **Singleton** to initialise those abstracted objects more easily, called **DIFactory**.
 
-## UML Diagram
+## UML Diagrams
 
-*To Add*
+<img width="1746" height="758" alt="image" src="https://github.com/user-attachments/assets/c5c00f8a-7411-4404-932c-66f4cf8ff8b4" />
 
 ## Challenges
 
