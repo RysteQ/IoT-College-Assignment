@@ -1,22 +1,27 @@
-﻿using IoT_College_Assignment.CLI.Interfaces;
+﻿using IoT_College_Assignment.CLI.Implementations.Pages.Internal;
+using IoT_College_Assignment.CLI.Interfaces;
 using IoT_College_Assignment.Entities.Internal.Interfaces;
 
 namespace IoT_College_Assignment.CLI.Implementations.Pages;
 
-public sealed class TerminalViewDevicePage : ITerminalPage
+public sealed class TerminalViewDevicePage : BaseTerminalPage
 {
     public TerminalViewDevicePage(ILocalNetworkDevice localNetworkDevice)
     {
         _localNetworkDevice = localNetworkDevice;
     }
 
-    public void Show()
+    public override void Show()
     {
+        base.Show();
+
         DisplayDeviceInfo(_localNetworkDevice);
     }
 
-    public void Close()
+    public override void Close()
     {
+        base.Close();
+
         ClosingWindow?.Invoke(this, EventArgs.Empty);
     }
 

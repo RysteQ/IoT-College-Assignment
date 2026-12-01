@@ -1,4 +1,5 @@
 ﻿using IoT_College_Assignment.CLI.Implementations.Events;
+using IoT_College_Assignment.CLI.Implementations.Pages.Internal;
 using IoT_College_Assignment.CLI.Interfaces;
 using IoT_College_Assignment.Entities.Internal.Enums;
 using IoT_College_Assignment.Entities.Internal.Interfaces;
@@ -10,10 +11,12 @@ using System.Text;
 
 namespace IoT_College_Assignment.CLI.Implementations.Pages;
 
-public sealed class TerminalAddDevicePage : ITerminalPage
+public sealed class TerminalAddDevicePage : BaseTerminalPage
 {
-    public void Show()
+    public override void Show()
     {
+        base.Show();
+
         ConsoleKeyInfo keyInfo;
         int currentField = 0;
         bool collectingInfo = true;
@@ -67,8 +70,10 @@ public sealed class TerminalAddDevicePage : ITerminalPage
         TerminalNavigationStack.Pop();
     }
     
-    public void Close()
+    public override void Close()
     {
+        base.Close();
+
         ClosingWindow?.Invoke(this, new AddedNewDeviceEventArgs()
         {
             NewDevice = _device

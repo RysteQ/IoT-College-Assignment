@@ -1,9 +1,10 @@
 ﻿using IoT_College_Assignment.CLI.Implementations.Events;
+using IoT_College_Assignment.CLI.Implementations.Pages.Internal;
 using IoT_College_Assignment.CLI.Interfaces;
 
 namespace IoT_College_Assignment.CLI.Implementations.Pages;
 
-public sealed class TerminalGetGenericInputPage : ITerminalPage
+public sealed class TerminalGetGenericInputPage : BaseTerminalPage
 {
     public TerminalGetGenericInputPage(string prompt)
     {
@@ -11,8 +12,10 @@ public sealed class TerminalGetGenericInputPage : ITerminalPage
         _input = string.Empty;
     }
 
-    public void Show()
+    public override void Show()
     {
+        base.Show();
+
         bool gettingInput = true;
         ConsoleKeyInfo keyInfo;
         
@@ -41,8 +44,10 @@ public sealed class TerminalGetGenericInputPage : ITerminalPage
         TerminalNavigationStack.Pop();
     }
     
-    public void Close()
+    public override void Close()
     {
+        base.Close();
+
         ClosingWindow?.Invoke(this, new GenericInputEventArgs(_input));
     }
 

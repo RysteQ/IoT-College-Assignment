@@ -1,9 +1,10 @@
 ﻿using IoT_College_Assignment.CLI.Implementations.Events;
+using IoT_College_Assignment.CLI.Implementations.Pages.Internal;
 using IoT_College_Assignment.CLI.Interfaces;
 
 namespace IoT_College_Assignment.CLI.Implementations.Pages;
 
-public sealed class TerminalSearchRangePage : ITerminalPage
+public sealed class TerminalSearchRangePage : BaseTerminalPage
 {
     public TerminalSearchRangePage(int totalCount)
     {
@@ -11,8 +12,10 @@ public sealed class TerminalSearchRangePage : ITerminalPage
         _startSearchIndex = string.Empty;
     }
 
-    public void Show()
+    public override void Show()
     {
+        base.Show();
+
         ConsoleKeyInfo keyInfo;
         bool gettingInput = true;
 
@@ -59,8 +62,10 @@ public sealed class TerminalSearchRangePage : ITerminalPage
         TerminalNavigationStack.Pop();
     }
 
-    public void Close()
+    public override void Close()
     {
+        base.Close();
+
         ClosingWindow?.Invoke(this, new SearchRangeEventArgs(int.Parse(_startSearchIndex)));
     }
 

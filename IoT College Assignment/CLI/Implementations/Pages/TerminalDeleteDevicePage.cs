@@ -1,10 +1,11 @@
 ﻿using IoT_College_Assignment.CLI.Implementations.Events;
+using IoT_College_Assignment.CLI.Implementations.Pages.Internal;
 using IoT_College_Assignment.CLI.Interfaces;
 using IoT_College_Assignment.Entities.Internal.Interfaces;
 
 namespace IoT_College_Assignment.CLI.Implementations.Pages;
 
-public class TerminalDeleteDevicePage : ITerminalPage
+public class TerminalDeleteDevicePage : BaseTerminalPage
 {
     public TerminalDeleteDevicePage(ILocalNetworkDevice localNetworkDevice)
     {
@@ -12,8 +13,10 @@ public class TerminalDeleteDevicePage : ITerminalPage
         _deletedDevice = false;
     }
 
-    public void Show()
+    public override void Show()
     {
+        base.Show();
+
         ConsoleKeyInfo keyInfo;
 
         while (true)
@@ -40,8 +43,10 @@ public class TerminalDeleteDevicePage : ITerminalPage
         }
     }
 
-    public void Close()
+    public override void Close()
     {
+        base.Close();
+
         if (_deletedDevice)
         {
             ClosingWindow?.Invoke(this, new DeletedDeviceEventArgs(_localNetworkDevice.Id));

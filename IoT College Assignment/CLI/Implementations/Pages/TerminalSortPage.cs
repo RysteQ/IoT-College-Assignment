@@ -1,10 +1,11 @@
 ﻿using IoT_College_Assignment.CLI.Enums;
 using IoT_College_Assignment.CLI.Implementations.Events;
+using IoT_College_Assignment.CLI.Implementations.Pages.Internal;
 using IoT_College_Assignment.CLI.Interfaces;
 
 namespace IoT_College_Assignment.CLI.Implementations.Pages;
 
-public sealed class TerminalSortPage : ITerminalPage
+public sealed class TerminalSortPage : BaseTerminalPage
 {
     public TerminalSortPage(SortingMethod method, SortingProperty property)
     {
@@ -14,8 +15,10 @@ public sealed class TerminalSortPage : ITerminalPage
         _selectedSortingPropertyIndex = Array.IndexOf([.. _sortingProperties], property);
     }
 
-    public void Show()
+    public override void Show()
     {
+        base.Show();
+
         bool editingSorting = true;
         ConsoleKeyInfo keyInfo;
 
@@ -69,8 +72,10 @@ public sealed class TerminalSortPage : ITerminalPage
         TerminalNavigationStack.Pop();
     }
 
-    public void Close()
+    public override void Close()
     {
+        base.Close();
+
         ClosingWindow?.Invoke(this, new SortFieldEventArgs(_sortingMethod, _sortingProperty));
     }
 

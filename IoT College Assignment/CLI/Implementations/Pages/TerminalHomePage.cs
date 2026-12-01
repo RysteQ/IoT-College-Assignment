@@ -1,5 +1,6 @@
 ﻿using IoT_College_Assignment.CLI.Enums;
 using IoT_College_Assignment.CLI.Implementations.Events;
+using IoT_College_Assignment.CLI.Implementations.Pages.Internal;
 using IoT_College_Assignment.CLI.Interfaces;
 using IoT_College_Assignment.Entities.Internal.Interfaces;
 using IoT_College_Assignment.Services.Implementations;
@@ -9,7 +10,7 @@ using IoT_College_Assignment.Services.Internal.Interfaces;
 
 namespace IoT_College_Assignment.CLI.Implementations.Pages;
 
-public sealed class TerminalHomePage : ITerminalPage
+public sealed class TerminalHomePage : BaseTerminalPage
 {
     public TerminalHomePage(IEnumerable<ILocalNetworkDevice> devices)
     {
@@ -26,8 +27,10 @@ public sealed class TerminalHomePage : ITerminalPage
         }
     }
 
-    public void Show()
+    public override void Show()
     {
+        base.Show();
+
         string userInput = string.Empty;
         bool running = true;
 
@@ -140,8 +143,10 @@ public sealed class TerminalHomePage : ITerminalPage
         }
     }
 
-    public void Close()
+    public override void Close()
     {
+        base.Close();
+
         ClosingWindow?.Invoke(this, EventArgs.Empty);
     }
 

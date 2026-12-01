@@ -1,17 +1,20 @@
-﻿using IoT_College_Assignment.CLI.Interfaces;
+﻿using IoT_College_Assignment.CLI.Implementations.Pages.Internal;
+using IoT_College_Assignment.CLI.Interfaces;
 using IoT_College_Assignment.Entities.Internal.Interfaces;
 
 namespace IoT_College_Assignment.CLI.Implementations.Pages;
 
-public sealed class TerminalSelectDevicePage<T> : ITerminalPage where T : ITerminalPage
+public sealed class TerminalSelectDevicePage<T> : BaseTerminalPage where T : ITerminalPage
 {
     public TerminalSelectDevicePage(IDictionary<int, ILocalNetworkDevice> localNetworkDevices)
     {
         _localNetworkDevices = localNetworkDevices;
     }
 
-    public void Show()
+    public override void Show()
     {
+        base.Show();
+
         ConsoleKeyInfo keyInfo;
         string userInput = string.Empty;
 
@@ -57,8 +60,10 @@ public sealed class TerminalSelectDevicePage<T> : ITerminalPage where T : ITermi
         }
     }
 
-    public void Close()
+    public override void Close()
     {
+        base.Close();
+
         ClosingWindow?.Invoke(this, _nextPageClosingEventArgs);
     }
 
