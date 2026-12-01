@@ -257,31 +257,110 @@ public sealed class TerminalHomePage : BaseTerminalPage
     {
         IEnumerable<ILocalNetworkDevice> sortedDevices = [];
 
-        if (_sortingMethod == SortingMethod.Ascending)
+        switch (_sortingProperty)
         {
-            switch (_sortingProperty)
-            {
-                case SortingProperty.Id: sortedDevices = [.. _deviceLookup.Values.OrderBy(selector => selector.Id)]; break;
-                case SortingProperty.Nickname: sortedDevices = [.. _deviceLookup.Values.OrderBy(selector => selector.Nickname)]; break;
-                case SortingProperty.Ip: sortedDevices = [.. _deviceLookup.Values.OrderBy(selector => selector.IP)]; break;
-                case SortingProperty.Status: sortedDevices = [.. _deviceLookup.Values.OrderBy(selector => selector.Status)]; break;
-            }
-        }
-        else
-        {
-            switch (_sortingProperty)
-            {
-                case SortingProperty.Id: sortedDevices = [.. _deviceLookup.Values.OrderByDescending(selector => selector.Id)]; break;
-                case SortingProperty.Nickname: sortedDevices = [.. _deviceLookup.Values.OrderByDescending(selector => selector.Nickname)]; break;
-                case SortingProperty.Ip: sortedDevices = [.. _deviceLookup.Values.OrderByDescending(selector => selector.IP)]; break;
-                case SortingProperty.Status: sortedDevices = [.. _deviceLookup.Values.OrderByDescending(selector => selector.Status)]; break;
-            }
+            case SortingProperty.Id: sortedDevices = _sortingMethod == SortingMethod.Descending ? [.. _deviceLookup.Values.OrderByDescending(selector => selector.Id)] : [.. _deviceLookup.Values.OrderBy(selector => selector.Id)]; break;
+            case SortingProperty.Nickname: sortedDevices = _sortingMethod == SortingMethod.Descending ? [.. _deviceLookup.Values.OrderByDescending(selector => selector.Nickname)] : [.. _deviceLookup.Values.OrderBy(selector => selector.Nickname)]; break;
+            case SortingProperty.Ip: sortedDevices = SortDevicesByIp(); break;
+            case SortingProperty.Status: sortedDevices = SortDevicesByStatus(); break;
         }
 
         for (int i = 0; i < sortedDevices.Count(); i++)
         {
             _deviceLookup[i + 1] = sortedDevices.ElementAt(i);
         }
+    }
+
+    private IEnumerable<ILocalNetworkDevice> SortDevicesByIp()
+    {
+        IList<ILocalNetworkDevice> toReturn;
+        ILocalNetworkDevice swap;
+        ulong nextValue = 0;
+        ulong currentValue = 0;
+
+        toReturn = [.. _deviceLookup.Values];
+
+        for (int i = 0; i < toReturn.Count(); i++)
+        {
+            foreach (byte currentIpByte in toReturn[i].IP)
+            {
+                currentValue = (currentValue << 8) + currentIpByte;
+            }
+
+            for (int j = i + 1; j < toReturn.Count(); j++)
+            {
+                foreach (byte currentIpByte in toReturn[j].IP)
+                {
+                    nextValue = (nextValue << 8) + currentIpByte;
+                }
+
+                if (_sortingMethod == SortingMethod.Ascending)
+                {
+                    if (currentValue > nextValue)
+                    {
+                        swap = toReturn[i];
+
+                        toReturn[i] = toReturn[j];
+                        toReturn[j] = swap;
+                    }
+                }
+                else
+                {
+                    if (currentValue < nextValue)
+                    {
+                        swap = toReturn[i];
+
+                        toReturn[i] = toReturn[j];
+                        toReturn[j] = swap;
+                    }
+                }
+            }
+        }
+
+        return toReturn;
+    }
+
+    private IEnumerable<ILocalNetworkDevice> SortDevicesByStatus()
+    {
+        IList<ILocalNetworkDevice> toReturn;
+        ILocalNetworkDevice swap;
+        ulong nextValue = 0;
+        ulong currentValue = 0;
+
+        toReturn = [.. _deviceLookup.Values];
+
+        for (int i = 0; i < toReturn.Count(); i++)
+        {
+            currentValue = (ulong)toReturn[i].Status;
+
+            for (int j = i + 1; j < toReturn.Count(); j++)
+            {
+                nextValue = (ulong)toReturn[j].Status;
+
+                if (_sortingMethod == SortingMethod.Ascending)
+                {
+                    if (currentValue > nextValue)
+                    {
+                        swap = toReturn[i];
+
+                        toReturn[i] = toReturn[j];
+                        toReturn[j] = swap;
+                    }
+                }
+                else
+                {
+                    if (currentValue < nextValue)
+                    {
+                        swap = toReturn[i];
+
+                        toReturn[i] = toReturn[j];
+                        toReturn[j] = swap;
+                    }
+                }
+            }
+        }
+
+        return toReturn;
     }
 
     private void AddDevicePage_ClosingWindow(object? sender, EventArgs e)
