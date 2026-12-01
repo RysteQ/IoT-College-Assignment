@@ -6,16 +6,45 @@ public sealed class DiskFileHandler : IFileAccess
 {
     public bool Exists(string path)
     {
-        return File.Exists(path);
+        bool toReturn = false;
+
+        try
+        {
+            toReturn = File.Exists(path);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex);
+        }
+
+        return toReturn;
     }
 
     public byte[] ReadAllBytes(string path)
     {
-        return File.ReadAllBytes(path);
+        byte[] toReturn = [];
+        
+        try
+        {
+            toReturn = File.ReadAllBytes(path);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex);
+        }
+
+        return toReturn;
     }
 
     public void WriteAllBytes(string path, byte[] data)
     {
-        File.WriteAllBytes(path, data);
+        try
+        {
+            File.WriteAllBytes(path, data);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex);
+        }
     }
 }
