@@ -2,6 +2,9 @@
 
 namespace IoT_College_Assignment.Services.Implementations.Storage.IOFileHandlers;
 
+/// <summary>
+/// Writes all the data in memory. Useful to test routines that rely on storage IO operations.
+/// </summary>
 public sealed class MemoryFileHandler : IFileAccess
 {
     public MemoryFileHandler()

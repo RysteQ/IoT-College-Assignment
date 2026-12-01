@@ -1,5 +1,8 @@
 ﻿namespace IoT_College_Assignment.Services.Internal.Interfaces;
 
+/// <summary>
+/// Responsible for allowing IO operations to take place.
+/// </summary>
 public interface IFileAccess
 {
     /// <summary>
