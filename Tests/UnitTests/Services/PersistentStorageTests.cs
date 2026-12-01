@@ -15,7 +15,8 @@ public sealed class PersistentStorageTests
     [TestMethod()]
     public void T01_ChangeSerialiserOfSameType_SameDeserialisation()
     {
-        IPersistentStorage persistentStorage = new PersistentStorage(new JsonDataSerialiser(), DIFactory.GenerateFileAccess<MemoryFileHandler>());
+        IFileAccess memoryAccess = DIFactory.GenerateFileAccess<MemoryFileHandler>();
+        IPersistentStorage persistentStorage = new PersistentStorage(new JsonDataSerialiser(), memoryAccess);
         ILocalNetworkDevice localNetworkDevice;
         IEnumerable<ILocalNetworkDevice> jsonSerialisedLocalNetworkDevicesFirstRun;
         IEnumerable<ILocalNetworkDevice> jsonSerialisedLocalNetworkDevicesSecondRun;
@@ -35,6 +36,8 @@ public sealed class PersistentStorageTests
             ], 
             Status = (DeviceStatus)Random.Shared.Next(2) 
         };
+
+        Logger.SetFileAccess(memoryAccess);
 
         persistentStorage.SaveDataToFile("test_json_1", [localNetworkDevice]);
         jsonSerialisedLocalNetworkDevicesFirstRun = persistentStorage.LoadDataFromFile("test_json_1");
@@ -58,7 +61,8 @@ public sealed class PersistentStorageTests
     [TestMethod]
     public void T02_ChangeSerialiserOfDifferentType_SameDeserialisation()
     {
-        IPersistentStorage persistentStorage = new PersistentStorage(new JsonDataSerialiser(), DIFactory.GenerateFileAccess<MemoryFileHandler>());
+        IFileAccess memoryAccess = DIFactory.GenerateFileAccess<MemoryFileHandler>();
+        IPersistentStorage persistentStorage = new PersistentStorage(new JsonDataSerialiser(), memoryAccess);
         ILocalNetworkDevice localNetworkDevice;
         IEnumerable<ILocalNetworkDevice> jsonSerialisedLocalNetworkDevicesFirstRun;
         IEnumerable<ILocalNetworkDevice> jsonSerialisedLocalNetworkDevicesSecondRun;
@@ -78,6 +82,8 @@ public sealed class PersistentStorageTests
             ],
             Status = (DeviceStatus)Random.Shared.Next(2)
         };
+
+        Logger.SetFileAccess(memoryAccess);
 
         persistentStorage.SaveDataToFile("test_json_1", [localNetworkDevice]);
         jsonSerialisedLocalNetworkDevicesFirstRun = persistentStorage.LoadDataFromFile("test_json_1");

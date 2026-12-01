@@ -1,4 +1,7 @@
-﻿using System.Runtime.CompilerServices;
+﻿using IoT_College_Assignment.Services.Implementations.Storage.IOFileHandlers;
+using IoT_College_Assignment.Services.Internal.Interfaces;
+using System.Runtime.CompilerServices;
+using System.Text;
 
 namespace IoT_College_Assignment.Services.Implementations;
 
@@ -13,8 +16,7 @@ public static class Logger
     /// <param name="message">The message to log.</param>
     public static void LogMessage(string message)
     {
-        InitLogFile();
-        WriteToLogFile($"Message - {message}");
+        _fileAccess.WriteAllBytes(LogFilePath, Encoding.UTF8.GetBytes($"Message - {message}"));
     }
 
     /// <summary>
@@ -23,8 +25,7 @@ public static class Logger
     /// <param name="message">The message to log.</param>
     public static void LogWarning(string message)
     {
-        InitLogFile();
-        WriteToLogFile($"Warning - {message}");
+        _fileAccess.WriteAllBytes(LogFilePath, Encoding.UTF8.GetBytes($"Warning - {message}"));
     }
 
     /// <summary>
@@ -34,8 +35,7 @@ public static class Logger
     /// <param name="callerClass">The caller class name. Can be left empty, in which case it will automatically be assigned the value of the caller class name.</param>
     public static void LogWarning(Exception ex, [CallerMemberName] string callerClass = "")
     {
-        InitLogFile();
-        WriteToLogFile($"Warning - {ExceptionToString(ex)}");
+        _fileAccess.WriteAllBytes(LogFilePath, Encoding.UTF8.GetBytes($"Warning - {ExceptionToString(ex)}"));
     }
 
     /// <summary>
@@ -44,8 +44,7 @@ public static class Logger
     /// <param name="message">The message to log.</param>
     public static void LogError(string message)
     {
-        InitLogFile();
-        WriteToLogFile($"Error - {message}");
+        _fileAccess.WriteAllBytes(LogFilePath, Encoding.UTF8.GetBytes($"Error - {message}"));
     }
 
     /// <summary>
@@ -55,21 +54,16 @@ public static class Logger
     /// <param name="callerClass">The caller class name. Can be left empty, in which case it will automatically be assigned the value of the caller class name.</param>
     public static void LogError(Exception ex, [CallerMemberName] string callerClass = "")
     {
-        InitLogFile();
-        WriteToLogFile($"Error - {ExceptionToString(ex)}");
+        _fileAccess.WriteAllBytes(LogFilePath, Encoding.UTF8.GetBytes($"Error - {ExceptionToString(ex)}"));
     }
 
-    private static void InitLogFile()
+    /// <summary>
+    /// Sets the file access implementation used to interact with the system IO.
+    /// </summary>
+    /// <param name="fileAccess">The new file access implementation to be used.</param>
+    public static void SetFileAccess(IFileAccess fileAccess)
     {
-        if (!File.Exists(LogFilePath))
-        {
-            File.Create(LogFilePath);
-        }
-    }
-
-    private static void WriteToLogFile(string message)
-    {
-        File.AppendAllLines(LogFilePath, [message]);
+        _fileAccess = fileAccess;
     }
 
     private static string ExceptionToString(Exception ex)
@@ -78,4 +72,6 @@ public static class Logger
     }
 
     private readonly static string LogFilePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "log.txt");
+
+    private static IFileAccess _fileAccess = DIFactory.GenerateFileAccess<DiskFileHandler>();
 }
