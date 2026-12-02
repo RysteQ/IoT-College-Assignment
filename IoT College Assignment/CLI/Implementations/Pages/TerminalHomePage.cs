@@ -32,9 +32,8 @@ public sealed class TerminalHomePage : BaseTerminalPage, ITerminalPage
         base.Show();
 
         string userInput = string.Empty;
-        bool running = true;
 
-        while (running)
+        while (true)
         {
             ClearScreen();
             DisplayHeader();
@@ -134,9 +133,8 @@ public sealed class TerminalHomePage : BaseTerminalPage, ITerminalPage
                     break;
 
                 case "11":
-                    ClearScreen();
-
-                    running = false;
+                    Console.Clear();
+                    Environment.Exit(0);
 
                     break;
             }
