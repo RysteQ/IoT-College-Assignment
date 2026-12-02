@@ -265,6 +265,8 @@ public sealed class TerminalHomePage : BaseTerminalPage, ITerminalPage
             case SortingProperty.Status: sortedDevices = SortDevicesByStatus(); break;
         }
 
+        _deviceLookup.Clear();
+
         for (int i = 0; i < sortedDevices.Count(); i++)
         {
             _deviceLookup[i + 1] = sortedDevices.ElementAt(i);
@@ -282,13 +284,17 @@ public sealed class TerminalHomePage : BaseTerminalPage, ITerminalPage
 
         for (int i = 0; i < toReturn.Count(); i++)
         {
+            currentValue = 0;
+
             foreach (byte currentIpByte in toReturn[i].IP)
             {
                 currentValue = (currentValue << 8) + currentIpByte;
             }
 
-            for (int j = i + 1; j < toReturn.Count(); j++)
+            for (int j = i + 0; j < toReturn.Count(); j++)
             {
+                nextValue = 0;
+
                 foreach (byte currentIpByte in toReturn[j].IP)
                 {
                     nextValue = (nextValue << 8) + currentIpByte;
