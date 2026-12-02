@@ -18,7 +18,7 @@ The services are much simpler, more relying on proper **Dependency Injection** w
 
 ## UML Diagrams
 
-<img width="1746" height="758" alt="image" src="https://github.com/user-attachments/assets/c5c00f8a-7411-4404-932c-66f4cf8ff8b4" />
+<img width="1380" height="632" alt="image" src="https://github.com/user-attachments/assets/cd102881-3a5d-4778-ab58-62918b8c8ac9" />
 
 ## Challenges
 
