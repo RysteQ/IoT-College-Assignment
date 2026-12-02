@@ -10,7 +10,7 @@ using IoT_College_Assignment.Services.Internal.Interfaces;
 
 namespace IoT_College_Assignment.CLI.Implementations.Pages;
 
-public sealed class TerminalHomePage : BaseTerminalPage
+public sealed class TerminalHomePage : BaseTerminalPage, ITerminalPage
 {
     public TerminalHomePage(IEnumerable<ILocalNetworkDevice> devices)
     {

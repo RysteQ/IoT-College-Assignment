@@ -3,7 +3,7 @@ using IoT_College_Assignment.Services.Implementations;
 
 namespace IoT_College_Assignment.CLI.Implementations.Pages.Internal;
 
-public abstract class BaseTerminalPage : ITerminalPage
+public abstract class BaseTerminalPage
 {
     public virtual void Show()
     {
@@ -14,6 +14,4 @@ public abstract class BaseTerminalPage : ITerminalPage
     {
         Logger.LogMessage($"User closed {this.GetType().Name}");
     }
-
-    public event EventHandler? ClosingWindow;
 }

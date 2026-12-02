@@ -4,7 +4,7 @@ using IoT_College_Assignment.CLI.Interfaces;
 
 namespace IoT_College_Assignment.CLI.Implementations.Pages;
 
-public sealed class TerminalSearchRangePage : BaseTerminalPage
+public sealed class TerminalSearchRangePage : BaseTerminalPage, ITerminalPage
 {
     public TerminalSearchRangePage(int totalCount)
     {

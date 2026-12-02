@@ -4,7 +4,7 @@ using IoT_College_Assignment.Entities.Internal.Interfaces;
 
 namespace IoT_College_Assignment.CLI.Implementations.Pages;
 
-public sealed class TerminalViewDevicePage : BaseTerminalPage
+public sealed class TerminalViewDevicePage : BaseTerminalPage, ITerminalPage
 {
     public TerminalViewDevicePage(ILocalNetworkDevice localNetworkDevice)
     {

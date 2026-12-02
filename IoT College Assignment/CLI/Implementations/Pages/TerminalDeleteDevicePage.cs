@@ -5,7 +5,7 @@ using IoT_College_Assignment.Entities.Internal.Interfaces;
 
 namespace IoT_College_Assignment.CLI.Implementations.Pages;
 
-public class TerminalDeleteDevicePage : BaseTerminalPage
+public class TerminalDeleteDevicePage : BaseTerminalPage, ITerminalPage
 {
     public TerminalDeleteDevicePage(ILocalNetworkDevice localNetworkDevice)
     {

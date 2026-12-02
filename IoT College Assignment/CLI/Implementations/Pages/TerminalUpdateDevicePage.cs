@@ -11,7 +11,7 @@ using System.Text;
 
 namespace IoT_College_Assignment.CLI.Implementations.Pages;
 
-public sealed class TerminalUpdateDevicePage : BaseTerminalPage
+public sealed class TerminalUpdateDevicePage : BaseTerminalPage, ITerminalPage
 {
     public TerminalUpdateDevicePage(ILocalNetworkDevice device)
     {

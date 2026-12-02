@@ -11,7 +11,7 @@ using System.Text;
 
 namespace IoT_College_Assignment.CLI.Implementations.Pages;
 
-public sealed class TerminalAddDevicePage : BaseTerminalPage
+public sealed class TerminalAddDevicePage : BaseTerminalPage, ITerminalPage
 {
     public override void Show()
     {

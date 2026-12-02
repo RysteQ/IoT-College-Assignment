@@ -4,7 +4,7 @@ using IoT_College_Assignment.CLI.Interfaces;
 
 namespace IoT_College_Assignment.CLI.Implementations.Pages;
 
-public sealed class TerminalGetGenericInputPage : BaseTerminalPage
+public sealed class TerminalGetGenericInputPage : BaseTerminalPage, ITerminalPage
 {
     public TerminalGetGenericInputPage(string prompt)
     {
